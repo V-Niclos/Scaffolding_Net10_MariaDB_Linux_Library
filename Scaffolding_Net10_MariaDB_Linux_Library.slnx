@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Elementos de la solución/">
+    <File Path="readme.md" />
+    <File Path="tests/MyDbTest._database_builid.sql" />
+  </Folder>
+  <Project Path="src/Your_SpaceName.Data.Your_database_test.csproj" />
+  <Project Path="tests/Your_SpaceName.Your_database_TestBlazor/Your_SpaceName.Your_database_TestBlazor.csproj" />
+  <Project Path="tests/Your_SpaceName.Your_database_TestConsole/Your_SpaceName.Your_database_TestConsole.csproj" />
+</Solution>

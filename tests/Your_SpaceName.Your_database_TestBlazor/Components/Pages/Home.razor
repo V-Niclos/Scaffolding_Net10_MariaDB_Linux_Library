@@ -1,0 +1,40 @@
+﻿@using Microsoft.EntityFrameworkCore
+@using Your_SpaceName.Data.Your_database_test.Context
+@using Your_SpaceName.Data.Your_database_test.Entities
+@inject IDbContextFactory<Context_database_test> DbFactory
+@page "/"
+
+<h4>Test list users  </h4>
+<p>Using scaffolding library: Your_SpaceName.Data.Your_database_test.prj</p>
+@if (bLoading)
+{
+    <p>Loading...</p>
+}
+else if (dataRows != null && dataRows.Any())
+{
+    <b>List of Diplay name of user </b>
+    @foreach (var row in dataRows)
+    {
+        <br />
+        @row.DisplayName
+    }
+}
+else
+{
+    <p>No data found</p>
+}
+
+@code {
+    private bool bLoading = true;
+    // Cambio principal: List<TaxonomicUnit>? en lugar de DbSet<TaxonomicUnit>
+    private List<User>? dataRows;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var context = await DbFactory.CreateDbContextAsync();
+        dataRows = await context.Users.Take(20).ToListAsync();
+        
+        // Importante: cambiar el estado de carga para renderizar la lista
+        bLoading = false;
+    }
+}
